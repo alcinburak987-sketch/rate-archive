@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b7d5c7">
+  <title>Kur Arşivi</title>
+  <meta name="description" content="Geçmiş bir günde alınan dolar veya euronun son kurla kaç TL ettiğini hesaplayın.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='2' width='24' height='28' rx='2' fill='%23fff' stroke='%2312312a' stroke-width='2'/%3E%3Cpath d='M4 2h24v9H4z' fill='%23b5182b'/%3E%3Cpath d='M12 16h8v9h-8z' fill='%2312312a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- Component: SiteHeader -->
+  <header class="site-header">
+    <h1>Kur Arşivi</h1>
+    <p>Dolar ve euronun 2005’ten bugüne günlük TL kuru</p>
+  </header>
+
+  <main>
+    <!-- Component: QuestionForm. Each .slot shows its value as text; the real control lies on top of it. -->
+    <form class="question" id="question" aria-label="Sorunuz">
+      <span class="phrase">
+        <span class="slot"><span data-value="day">2</span><select id="day" name="day" aria-label="Gün"></select></span>
+        <span class="slot"><span data-value="month">Ocak</span><select id="month" name="month" aria-label="Ay"></select></span>
+        <span class="slot"><span data-value="year">2020</span><select id="year" name="year" aria-label="Yıl"></select></span><span id="year-suffix">’de</span>
+      </span>
+      <span class="phrase">
+        <input id="amount" name="amount" class="slot-input" type="text" value="1.000" inputmode="decimal" autocomplete="off" maxlength="17" aria-label="Tutar" aria-describedby="amount-error">
+        <span class="slot"><span data-value="currency">ABD doları</span><select id="currency" name="currency" aria-label="Para birimi"></select></span>
+      </span>
+      <span class="phrase">alsaydım</span> <span class="phrase">bugün kaç TL ederdi?</span>
+      <span class="field-error" id="amount-error" role="alert" hidden></span>
+    </form>
+
+    <!-- Component: Answer (two CalendarLeaf figures around the result) -->
+    <section class="answer" id="answer" aria-label="Cevap">
+      <figure class="leaf-figure is-chosen" id="leaf-then"></figure>
+      <div class="result" id="result" aria-live="polite"></div>
+      <figure class="leaf-figure" id="leaf-now"></figure>
+    </section>
+
+    <!-- Component: RateHistory -->
+    <section class="history" id="history" aria-labelledby="history-title">
+      <div class="history-head">
+        <h2 id="history-title">1 ABD doları kaç TL?</h2>
+        <fieldset class="ranges" id="ranges">
+          <legend class="visually-hidden">Grafikte gösterilen süre</legend>
+          <label><input type="radio" name="range" value="all" checked><span>Tümü</span></label>
+          <label><input type="radio" name="range" value="since"><span>Seçilen günden beri</span></label>
+          <label><input type="radio" name="range" value="5y"><span>5 yıl</span></label>
+          <label><input type="radio" name="range" value="1y"><span>1 yıl</span></label>
+        </fieldset>
+      </div>
+      <div class="readout" id="readout"></div>
+      <div class="plot" id="plot"></div>
+      <details class="yearly" id="yearly" hidden>
+        <summary>Yıllara göre tablo</summary>
+        <table>
+          <thead><tr><th scope="col">Yıl</th><th scope="col">İlk kur</th><th scope="col">Son kur</th><th scope="col">Yıl içi değişim</th></tr></thead>
+          <tbody id="yearly-body"></tbody>
+        </table>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Kurlar Avrupa Merkez Bankası’nın günlük referans kurlarıdır, <a href="https://frankfurter.dev">Frankfurter</a> üzerinden alınır. Bankaların alış ve satış kurları farklıdır.</p>
+    <p>Bu sayfa bilgi verir, yatırım tavsiyesi değildir.</p>
+  </footer>
+</body>
+</html>

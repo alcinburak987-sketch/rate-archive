@@ -1,0 +1,35 @@
+/* System fonts scaled to the width of the web fonts, so lines do not re-wrap when those arrive. */
+@font-face { font-family: "Text fallback"; font-weight: 400; src: local("Arial"), local("Roboto"); size-adjust: 93%; ascent-override: 105%; descent-override: 26%; line-gap-override: 0%; }
+@font-face { font-family: "Text fallback"; font-weight: 600 700; src: local("Arial Bold"), local("Roboto Bold"), local("Arial"), local("Roboto"); size-adjust: 88%; ascent-override: 111%; descent-override: 27%; line-gap-override: 0%; }
+@font-face { font-family: "Figure fallback"; font-weight: 800; src: local("Arial Bold"), local("Roboto Bold"), local("Arial"); size-adjust: 56%; }
+
+/* Design tokens. Components use these names only, never raw values. */
+:root {
+  --wall: #b7d5c7;        /* page ground: painted kitchen wall */
+  --wall-line: #94b9a8;   /* hairlines and grid on the wall */
+  --paper: #ffffff;       /* calendar leaves and everything the user can change */
+  --paper-old: #dfe9e3;   /* a leaf that has no rate */
+  --ink: #12312a;         /* text, rate line */
+  --ink-soft: #33524a;    /* secondary text, at least 4.5:1 on the wall */
+  --red: #b5182b;         /* the day the user asks about, and nothing else */
+
+  --font-text: "Sofia Sans", "Text fallback", system-ui, sans-serif;
+  --font-figure: "Sofia Sans Extra Condensed", "Figure fallback", sans-serif;
+
+  --text-s: 1rem;
+  --text-m: 1.125rem;
+  --text-l: 1.375rem;
+  --text-question: clamp(1.625rem, 1.05rem + 2.45vw, 3rem);
+
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 1rem;
+  --s4: 1.5rem;
+  --s5: 2.5rem;
+  --s6: 4rem;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --radius: 4px;
+  --tap: 2.75rem;         /* 44 px */
+}
