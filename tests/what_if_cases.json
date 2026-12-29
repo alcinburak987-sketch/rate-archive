@@ -1,0 +1,8 @@
+[
+  {"why": "ordinary", "amount": "1000", "then": "5.959", "now": "51.604", "value_then": "5959.00", "value_now": "51604.00", "change_percent": "766.0"},
+  {"why": "half a cent rounds up", "amount": "1", "then": "1.005", "now": "1.005", "value_then": "1.01", "value_now": "1.01", "change_percent": "0.0"},
+  {"why": "a half rounds away from zero in a fall", "amount": "1", "then": "2", "now": "1.999", "value_then": "2.00", "value_now": "2.00", "change_percent": "-0.1"},
+  {"why": "smallest amount", "amount": "0.01", "then": "1.3402", "now": "51.604", "value_then": "0.01", "value_now": "0.52", "change_percent": "3750.5"},
+  {"why": "largest amount", "amount": "1000000000000", "then": "5.9678", "now": "51.604", "value_then": "5967800000000.00", "value_now": "51604000000000.00", "change_percent": "764.7"},
+  {"why": "amount with cents", "amount": "1234.56", "then": "8.4937", "now": "3.1", "value_then": "10485.98", "value_now": "3827.14", "change_percent": "-63.5"}
+]

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { getCurrencies, getRates, getWhatIf } from './api.js';
+import { getCurrencies, getRates, getWhatIf } from './dataSource.js';
 import Answer from './components/Answer.jsx';
 import QuestionForm from './components/QuestionForm.jsx';
 import RateHistory from './components/RateHistory.jsx';

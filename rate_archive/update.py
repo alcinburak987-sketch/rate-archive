@@ -7,7 +7,8 @@ from pathlib import Path
 
 from rate_archive import database, frankfurter
 
-BASES = ("USD", "EUR", "GBP")
+CURRENCY_NAMES = {"USD": "ABD doları", "EUR": "euro", "GBP": "İngiliz sterlini"}
+BASES = tuple(CURRENCY_NAMES)
 QUOTE = "TRY"
 # The lira lost six zeros on 1 January 2005, so older rates are not comparable.
 FIRST_DATE = date(2005, 1, 3)

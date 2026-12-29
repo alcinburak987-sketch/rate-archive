@@ -1,11 +1,15 @@
-name: Tests
+name: Test and deploy
 
 on:
   push:
     branches: [main]
   pull_request:
+  # New rates appear on working days at about 16:00 Central European Time.
+  schedule:
+    - cron: "17 17 * * 1-5"
+  workflow_dispatch:
 
-# The tests only need to read the code.
+# The tests only need to read the code. The deploy job asks for more.
 permissions:
   contents: read
 
@@ -39,3 +43,43 @@ jobs:
       - run: npm ci
       - run: npm test -- --run
       - run: npm run build
+      - run: npm run build:static
+
+  # The live site: the built page plus the rates as JSON files. Nothing is stored
+  # between runs, so every run downloads the whole history again.
+  deploy:
+    needs: [api, web]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # Two runs at the same time would publish over each other.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci && npm run build:static
+        working-directory: web
+      # Both commands use only the standard library, so nothing is installed.
+      - run: python -m rate_archive.update
+      - run: python -m rate_archive.export web/dist-static/data
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web/dist-static
+      - id: deployment
+        uses: actions/deploy-pages@v5

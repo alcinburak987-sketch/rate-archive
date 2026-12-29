@@ -13,10 +13,9 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException
 
 from rate_archive import database
-from rate_archive.update import BASES, QUOTE
+from rate_archive.update import BASES, CURRENCY_NAMES, QUOTE
 from rate_archive.what_if import what_if
 
-CURRENCY_NAMES = {"USD": "ABD doları", "EUR": "euro", "GBP": "İngiliz sterlini"}
 MAX_AMOUNT = Decimal("1000000000000")
 # The built web interface. It exists only after it has been built.
 DEFAULT_WEB_DIR = Path(__file__).resolve().parent.parent / "web" / "dist"

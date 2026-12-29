@@ -2,6 +2,8 @@
 
 What if I had bought 1,000 US dollars on 2 January 2020? This web app gives the answer in lira: the dollars cost 5,959 TL that day and are worth 51,604 TL at the rate of 24 December 2026.
 
+**Live site: https://alcinburak987-sketch.github.io/rate-archive/**
+
 ![The question, the answer between two calendar leaves, and the rate chart](docs/screenshot.png)
 
 The interface is in Turkish, under the name Kur Arşivi. It has daily rates for US dollars, euros and pounds sterling since 2005. Weekends and holidays have no rate, so the page shows which day it used instead.
@@ -12,6 +14,7 @@ The interface is in Turkish, under the name Kur Arşivi. It has daily rates for 
 | API (`rate_archive/`) | Python 3.14, FastAPI |
 | Database | SQLite with hand-written SQL |
 | Tests | pytest, Vitest with React Testing Library |
+| Live site | GitHub Pages, published by GitHub Actions |
 
 An AI coding assistant wrote the code and made the design. I chose the project and approved the design.
 
@@ -46,14 +49,38 @@ cd web
 npm test -- --run
 ```
 
-The tests do not use the internet. The Python tests use temporary databases and fake downloads, and the interface tests use fake API answers.
+The tests do not use the internet. The Python tests use temporary databases and fake downloads, and the interface tests use fake API answers and rate files.
 
 ## How it works
+
+In the version you run yourself:
 
 1. `update.py` downloads the daily rates and stores them in SQLite.
 2. The API finds the last rate on or before the requested day and calculates with `Decimal`, which keeps decimal fractions exact.
 3. The interface asks the API again whenever the question changes. If the answer to an older question arrives late, it is ignored.
 4. The full history of a currency is loaded once, and the browser cuts the chart ranges out of it.
+
+### The live site
+
+GitHub Pages can only serve files, so the live site has no API and no database. `python -m rate_archive.export FOLDER` writes the stored rates as JSON files, and the page reads those. `web/src/dataSource.js` chooses the source: `npm run build` uses the API, `npm run build:static` the files.
+
+The browser does the calculation: `web/src/whatIf.js` repeats `rate_archive/what_if.py`, and both are tested with `tests/what_if_cases.json`. It counts in whole numbers (`BigInt`), because ordinary JavaScript numbers would round some half cents the wrong way.
+
+After every push to `main` and on working days at 17:17 UTC, [GitHub Actions](.github/workflows/tests.yml) runs the tests, downloads the full history again and publishes the site. If a test or a download fails, or the history is incomplete, the old site stays online.
+
+To try it locally, follow "Run it" up to `npm ci`. Then, from the main folder:
+
+```
+cd web
+npm run build:static
+cd ..
+.venv\Scripts\python -m rate_archive.export web/dist-static/data
+.venv\Scripts\python -m http.server 8080 --bind 127.0.0.1 --directory web/dist-static
+```
+
+Open http://127.0.0.1:8080.
+
+### The design
 
 The design came first, as a clickable page with sample data in `design/`. [DESIGN.md](design/DESIGN.md) gives the reasons for the choices.
 
@@ -129,7 +156,8 @@ A new day is inserted. If the primary key already exists, the old row gets the n
 - Values are nominal. Inflation is not included, so a higher lira value does not mean more purchasing power.
 - These are European Central Bank reference rates, not the buy or sell rates of a bank. Fees and spread are ignored, and so is interest.
 - The newest rate is from the last update, not live.
-- If the source corrects a day that is already stored, the update does not pick it up. To reload everything, delete `rates.db` and run the update again.
+- If the source corrects a day that is already in your local database, the update does not pick it up. To reload everything, delete `rates.db` and run the update again. The live site gets corrections with its next run.
+- GitHub turns scheduled runs off after 60 days without activity in a public repository. The live rates then stop getting newer until the schedule is turned on again. The page always shows the date of its newest rate.
 - History starts on 2005-01-03, because the lira lost six zeros on 1 January 2005 and older rates are not comparable.
 
 ## Data source
